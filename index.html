@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Quests</title>
+    <meta name="description" content="Cyber Quests: a cyber-noir investigation game where the villain knows you are playing.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/ui.css">
+</head>
+
+<body>
+    <noscript>Cyber Quests needs JavaScript enabled to run.</noscript>
+    <h1 class="sr-only">Cyber Quests</h1>
+
+    <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+    <!-- SCREEN POLISH: CRT scanlines + screen-change sweep (purely visual, never blocks clicks) -->
+    <div id="crt-overlay" aria-hidden="true"></div>
+    <div id="screen-sweep" aria-hidden="true"></div>
+
+<!-- START SCREEN -->
+
+    <div id="start-screen">
+
+        <canvas id="start-canvas" aria-hidden="true"></canvas>
+        <div class="start-grid" aria-hidden="true"></div>
+
+        <div class="start-text">
+            A.E.G.I.S SYSTEM
+        </div>
+
+        <div id="start-title" data-text="CYBER QUESTS" aria-hidden="true">CYBER QUESTS</div>
+        <div id="start-bootlog" aria-hidden="true"></div>
+
+        <button id="start-button">
+            CLICK TO INITIALIZE
+        </button>
+
+    </div>
+
+    <!-- OPENING CREDITS (text lives in js/config.js) -->
+    <div id="credits-screen" style="display: none;">
+        <div id="credits-slide" aria-live="polite"></div>
+        <div id="credits-footer"></div>
+        <button id="skip-credits">SKIP &gt;&gt;</button>
+    </div>
+
+    <!-- CYBER QUESTS: BACKSTORY CINEMATIC -->
+    <div id="cinematic-screen" style="display: none;">
+
+        <video id="backstory-video" preload="none" playsinline>
+            <source src="CYBER_QUESTS_Opening_30mb.mp4" type="video/mp4">
+            Your browser does not support video playback.
+        </video>
+
+        <button id="skip-cinematic">
+            SKIP INTRO &gt;&gt;
+        </button>
+
+    </div>
+    <!-- END BACKSTORY CINEMATIC -->
+
+    <!-- A.E.G.I.S SYSTEM TRANSITION -->
+    <div id="system-transition">
+        <div class="transition-content">
+            <div id="transition-status">
+                [ CONNECTION ESTABLISHED ]
+            </div>
+
+            <h1 id="transition-title">
+                A.E.G.I.S. ONLINE
+            </h1>
+
+            <p id="transition-message">
+                Initializing secure environment...
+            </p>
+
+            <div class="transition-bar">
+                <div id="transition-progress"></div>
+            </div>
+
+            <p class="transition-footer">
+                NEXUS NETWORK // 2087
+            </p>
+        </div>
+    </div>
+    <!-- END SYSTEM TRANSITION -->
+
+    <!-- ============ MAIN MENU ============ -->
+    <div id="main-menu">
+        <div class="menu-shell">
+            <section class="menu-left">
+                <div class="menu-kicker">A.E.G.I.S. // NEXUS NODE 07</div>
+                <div class="menu-logo" id="menu-logo" data-text="CYBER QUESTS">
+                    <span>CYBER</span><span>QUESTS</span>
+                </div>
+                <p class="menu-tagline" id="menu-tagline">The network is quiet. Suspiciously quiet.</p>
+
+                <nav class="menu-buttons" aria-label="Main menu">
+                    <button id="continue-button" class="menu-item" style="display:none"><i>&gt;</i><span>CONTINUE</span><em id="continue-sub"></em></button>
+                    <button id="play-button" class="menu-item"><i>&gt;</i><span>NEW GAME</span><em>FROM CHAPTER 01</em></button>
+                    <button id="leaderboard-button" class="menu-item"><i>&gt;</i><span>LEADERBOARD</span><em>TOP AGENTS</em></button>
+                    <button id="settings-button" class="menu-item"><i>&gt;</i><span>SETTINGS</span><em>AUDIO // FX</em></button>
+                    <button id="login-menu-button" class="menu-item"><i>&gt;</i><span>LOGIN</span><em>SAVE TO SERVER</em></button>
+                    <button id="credits-button" class="menu-item"><i>&gt;</i><span>CREDITS</span></button>
+                    <button id="exit-button" class="menu-item"><i>&gt;</i><span>EXIT</span></button>
+                </nav>
+            </section>
+
+            <aside class="menu-right">
+                <div class="agent-card">
+                    <div class="card-head"><span id="agent-username">AGENT: GUEST</span><b id="agent-mode">LOCAL</b></div>
+                    <div class="agent-body">
+                        <svg class="agent-avatar" viewBox="0 0 64 64" aria-hidden="true">
+                            <path d="M10 62c2-16 12-22 22-22s20 6 22 22z" fill="#0d2a22" stroke="#00ff88" stroke-width="1.5"/>
+                            <path d="M20 26c0-9 5-15 12-15s12 6 12 15c0 8-5 14-12 14S20 34 20 26z" fill="#0b1a17" stroke="#00ff88" stroke-width="1.5"/>
+                            <path d="M22 25h20v6H22z" fill="#00ff88" opacity=".85"/>
+                        </svg>
+                        <div class="agent-stats">
+                            <div><span>CHAPTERS</span><b id="stat-chapters">0 / 5</b></div>
+                            <div><span>TOTAL SCORE</span><b id="stat-score">0</b></div>
+                            <div><span>BEST RANK</span><b id="stat-rank">--</b></div>
+                        </div>
+                    </div>
+                    <div class="trust-row">
+                        <span>NULL TRUST</span>
+                        <div class="trust-meter"><i id="trust-fill"></i></div>
+                        <b id="trust-label">NEUTRAL</b>
+                    </div>
+                </div>
+
+                <div class="null-card" id="null-card">
+                    <svg class="null-eye" viewBox="0 0 120 70" aria-hidden="true">
+                        <path d="M4 35C24 8 96 8 116 35 96 62 24 62 4 35z" fill="none" stroke="#ff2d6f" stroke-width="2"/>
+                        <circle class="null-iris" cx="60" cy="35" r="14" fill="#ff2d6f" opacity=".9"/>
+                        <circle class="null-pupil" cx="60" cy="35" r="5" fill="#05070a"/>
+                    </svg>
+                    <div class="null-card-text">
+                        <b>NULL</b>
+                        <span id="null-card-status">STATUS: OBSERVING</span>
+                    </div>
+                    <button id="null-test-button" style="display:none">OPEN CHANNEL</button>
+                </div>
+            </aside>
+        </div>
+        <div class="menu-ticker"><span id="ticker-text"></span></div>
+    </div>
+
+    <!-- ============ SETTINGS ============ -->
+    <div id="settings-page">
+        <div class="panel-card settings-card">
+            <div class="panel-title">SETTINGS</div>
+            <div class="setting">
+                <label for="volume-slider">MASTER VOLUME</label>
+                <input id="volume-slider" type="range" min="0" max="100" value="80">
+                <span id="volume-value">80%</span>
+            </div>
+            <div class="setting setting-toggle"><span>TYPING SOUND</span><button id="typing-toggle" class="switch" aria-pressed="true">ON</button></div>
+            <div class="setting setting-toggle"><span>MUSIC</span><button id="music-toggle" class="switch" aria-pressed="true">ON</button></div>
+            <div class="setting setting-toggle"><span>REDUCED FLASHING / SHAKE</span><button id="fx-toggle" class="switch" aria-pressed="false">OFF</button></div>
+            <div class="setting setting-toggle"><span>CRT SCANLINES</span><button id="crt-toggle" class="switch" aria-pressed="true">ON</button></div>
+            <div class="setting setting-toggle"><span>TEXT SPEED</span><button id="speed-toggle" class="switch" aria-pressed="false">NORMAL</button></div>
+            <div class="setting setting-toggle">
+                <span>NULL INTERFERENCE</span>
+                <button id="null-level-toggle" class="switch" aria-pressed="true">FULL</button>
+            </div>
+            <p class="setting-note">FULL: NULL can interrupt anywhere. LOW: only during scripted moments. OFF: puzzle-safe mode.</p>
+            <div class="setting setting-toggle"><span>OPENING STORY VIDEO</span><button id="replay-intro" class="switch">REPLAY</button></div>
+            <p class="setting-secret" id="settings-secret"></p>
+            <button id="settings-back" class="btn-ghost">BACK</button>
+        </div>
+    </div>
+
+    <!-- ============ LEADERBOARD ============ -->
+    <div id="leaderboard-page">
+        <div class="panel-card board-card">
+            <div class="panel-title">AGENT LEADERBOARD</div>
+            <div class="board-tabs" id="board-tabs" role="tablist"></div>
+            <div class="board-head"><span>#</span><span>AGENT</span><span>SCORE</span><span>TIME</span></div>
+            <div id="board-rows" class="board-rows" aria-live="polite"></div>
+            <p id="board-note" class="setting-note"></p>
+            <button id="board-back" class="btn-ghost">BACK</button>
+        </div>
+    </div>
+
+    <!-- ============ CREDITS ============ -->
+    <div id="credits-panel" class="modal">
+        <div class="panel-card">
+            <div class="panel-title">CREDITS</div>
+            <div id="credits-panel-body">
+                <p>CYBER QUESTS // A.E.G.I.S. NEXUS NODE 07</p>
+                <p>Music: "Dark Sci-Fi" by Leberch. Everything else was probably NULL's idea.</p>
+            </div>
+            <button id="credits-close" class="btn-ghost">CLOSE</button>
+        </div>
+    </div>
+
+<!--SKIP INTRO-->
+    <button id="skip-intro">
+        SKIP THE INTRO
+    </button>
+
+    <!-- TERMINAL -->
+
+
+    <div class="terminal">
+
+        <!-- TOP BAR -->
+        <div class="terminal-title">
+            <span>A.E.G.I.S. <small>// NODE 07</small></span>
+            <span class="terminal-live"><i></i> SYSTEM ONLINE</span>
+        </div>
+
+        <!-- SYSTEM INFORMATION -->
+        <div class="cyber-toolbar">
+            <span>SECURE CHANNEL: <b>ENCRYPTED</b></span>
+            <span>BUILD 2087.04</span>
+            <span id="terminal-clock">00:00:00</span>
+        </div>
+
+        <!-- THREE-PANEL LAYOUT -->
+        <div class="cyber-layout">
+
+            <!-- LEFT SIDEBAR -->
+            <aside class="cyber-sidebar">
+                <div class="cyber-heading">SYSTEM</div>
+
+                <div class="cyber-stat">
+                    <span>CPU LOAD</span>
+                    <b id="cpu-value">34%</b>
+                    <div class="cyber-meter">
+                        <i id="cpu-bar" style="width:34%"></i>
+                    </div>
+                </div>
+
+                <div class="cyber-stat">
+                    <span>MEMORY</span>
+                    <b id="memory-value">62%</b>
+                    <div class="cyber-meter">
+                        <i id="memory-bar" style="width:62%"></i>
+                    </div>
+                </div>
+
+                <div class="cyber-heading">MODULES</div>
+                <div class="cyber-module"><i></i> AUTH_CORE</div>
+                <div class="cyber-module"><i></i> FIREWALL</div>
+                <div class="cyber-module"><i></i> NEXUS_LINK</div>
+                <div class="cyber-module warning"><i></i> NULL_SCAN</div>
+            </aside>
+
+            <!-- MAIN TERMINAL -->
+            <section class="cyber-console">
+                <div class="cyber-console-head">
+                    <span>TERMINAL://ROOT/NODE_07</span>
+                    <span>● REC</span>
+                </div>
+
+                <div class="terminal-screen">
+                    <div id="terminal-text"></div>
+                </div>
+
+                <div class="cyber-input-line">
+                    <span>AGENT_N07@NEXUS:~$</span>
+                    <span class="cyber-cursor">▋</span>
+                </div>
+            </section>
+
+            <!-- RIGHT SIDEBAR -->
+            <aside class="cyber-sidebar cyber-right">
+                <div class="cyber-heading">NETWORK MAP</div>
+
+                <div class="cyber-network">
+                    <svg viewBox="0 0 140 130" role="img" aria-label="Animated fictional network connections">
+                        <g class="network-lines">
+                            <path d="M70 65 L25 25 L18 85 L70 110 L122 85 L115 25 Z" />
+                            <path d="M25 25 L115 25 L70 65 L18 85" />
+                            <path d="M115 25 L122 85 L70 110 L70 65" />
+                            <path d="M18 85 L115 25" />
+                        </g>
+                        <g class="network-nodes">
+                            <circle cx="70" cy="65" r="7" class="node-main" />
+                            <circle cx="25" cy="25" r="4" />
+                            <circle cx="115" cy="25" r="4" />
+                            <circle cx="18" cy="85" r="4" />
+                            <circle cx="122" cy="85" r="4" />
+                            <circle cx="70" cy="110" r="4" />
+                        </g>
+                    </svg>
+                    <div class="network-caption">NEXUS GRID // 07</div>
+                </div>
+
+                <div class="cyber-heading">CONNECTIONS</div>
+                <div class="cyber-connection">
+                    <span>NODE 01</span><b>ACTIVE</b>
+                </div>
+                <div class="cyber-connection">
+                    <span>NODE 04</span><b>ACTIVE</b>
+                </div>
+                <div class="cyber-connection">
+                    <span>NODE 07</span><b>YOU</b>
+                </div>
+
+                <div class="cyber-threat">
+                    <span>THREAT LEVEL</span>
+                    <b id="threat-value">LOW</b>
+                    <div class="threat-segments">
+                        <i></i><i></i><i></i><i></i><i></i>
+                    </div>
+                </div>
+            </aside>
+
+        </div>
+
+        <!-- BOTTOM STATUS BAR -->
+        <div class="cyber-footer">
+            <span><i class="footer-dot"></i> SYSTEM NOMINAL</span>
+            <span id="network-traffic">TRAFFIC: 128 KB/S</span>
+            <span>AEGIS_SECURE</span>
+        </div>
+
+    </div>
+
+
+    
+
+    <!-- ============ LOGIN ============ -->
+    <div id="login-page">
+        <div class="login-head">AGENT LOGIN // SAVE YOUR PROGRESS</div>
+        <div class="login-body">
+            <div class="login-email">
+                Agent ID:
+                <input id="login-username" type="text" autocomplete="username" maxlength="20">
+            </div>
+            <div class="login-pass">
+                Password:
+                <input id="password" type="password" autocomplete="current-password">
+            </div>
+            <button id="login">LOGIN</button>
+            <button id="register">REGISTER</button>
+            <button id="guest">CONTINUE WITHOUT AN ACCOUNT</button>
+        </div>
+    </div>
+
+    <!-- ============ REGISTER ============ -->
+    <div id="register-page">
+        <div class="register-head">A.E.G.I.S. AGENT REGISTRATION</div>
+        <div class="register-body">
+            <div class="register-field">
+                Agent ID (3-20 letters, numbers, _):
+                <input id="register-username" type="text" autocomplete="username" maxlength="20">
+            </div>
+            <div class="register-field">
+                Password:
+                <input id="register-password" type="password" autocomplete="new-password">
+            </div>
+            <div class="register-field">
+                Confirm Password:
+                <input id="confirm-password" type="password" autocomplete="new-password">
+            </div>
+            <button id="create-account">CREATE ACCOUNT</button>
+            <button id="back-login">BACK TO LOGIN</button>
+        </div>
+    </div>
+
+    <!-- ============ SYSTEM ERROR ============ -->
+    <div id="error-panel">
+        <div class="error-header">&#9888; A.E.G.I.S. SYSTEM ALERT</div>
+        <div class="error-body">
+            <div class="error-code">ERROR 07 // SYSTEM ANOMALY</div>
+            <p id="error-message">Unexpected system response detected.</p>
+            <button id="error-dismiss">ACKNOWLEDGE</button>
+        </div>
+    </div>
+
+    <!-- ============ CLASSIFIED FILE 007 ============ -->
+    <div id="classified-panel" class="modal">
+        <div class="panel-card">
+            <div class="classified-header">A.E.G.I.S. ARCHIVE // FILE 007</div>
+            <h3>THE FIRST SIGNAL</h3>
+            <p>NULL was detected inside NEXUS before A.E.G.I.S. was created.</p>
+            <p>Handwritten note, scanned: <b>"It does not hide from the people it watches. It hides from the people who watch the watchers."</b></p>
+            <p id="classified-status">STATUS: DECRYPTED BY PLAYER</p>
+            <button id="classified-close" class="btn-ghost">CLOSE FILE</button>
+        </div>
+    </div>
+
+    <!-- ============ DIALOGUE SCENE ============ -->
+    <div id="dialogue-scene">
+        <div class="scene-bg" id="scene-bg" data-env="server"></div>
+        <div class="scene-vignette"></div>
+        <div class="scene-hud">
+            <span id="scene-location">NEXUS NODE 07</span>
+            <span id="scene-chapter">A.E.G.I.S. NETWORK // 2087</span>
+        </div>
+        <div class="scene-actors">
+            <div class="actor actor-left" id="actor-left"></div>
+            <div class="actor actor-right" id="actor-right"></div>
+        </div>
+        <div class="dialogue-tools">
+            <button id="dlg-log" class="tool-btn">LOG</button>
+            <button id="dlg-auto" class="tool-btn" aria-pressed="false">AUTO</button>
+            <button id="dlg-skip" class="tool-btn">SKIP &gt;&gt;</button>
+        </div>
+        <div class="dialogue-box" id="dialogue-box">
+            <div class="name-plate" id="character-name">A.E.G.I.S.</div>
+            <div class="dialogue-text" id="dialogue-text" aria-live="polite"></div>
+            <div class="dialogue-choices" id="dialogue-choices"></div>
+            <div class="dialogue-prompt" id="dialogue-prompt">CLICK / SPACE &#9660;</div>
+        </div>
+        <div class="dialogue-log" id="dialogue-log" hidden>
+            <div class="panel-card">
+                <div class="panel-title">DIALOGUE LOG</div>
+                <div class="log-lines" id="log-lines"></div>
+                <button id="log-close" class="btn-ghost">CLOSE</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ LEVEL SCREEN (HUD + content) ============ -->
+    <div id="level-screen">
+        <header class="hud">
+            <div class="hud-left">
+                <span class="hud-logo">A.E.G.I.S.</span>
+                <span id="hud-chapter">CH 01 // THE SIGNAL</span>
+            </div>
+            <div class="hud-mid">
+                <span id="hud-timer">TIME 00:00</span>
+                <span id="hud-score">SCORE 0</span>
+            </div>
+            <div class="hud-right">
+                <div class="trust-meter hud-trust" title="NULL trust"><i id="hud-trust-fill"></i></div>
+                <button id="hud-pause" class="tool-btn">MENU</button>
+            </div>
+        </header>
+        <main id="level-body"></main>
+        <footer class="level-foot">
+            <span id="level-objective"></span>
+            <button id="hint-btn" class="tool-btn">HINT (-300)</button>
+        </footer>
+        <div id="level-flash" class="level-flash" aria-live="assertive"></div>
+    </div>
+
+    <!-- ============ PAUSE ============ -->
+    <div id="pause-panel" class="modal">
+        <div class="panel-card">
+            <div class="panel-title">PAUSED</div>
+            <button id="pause-resume" class="btn-solid">RESUME</button>
+            <button id="pause-settings" class="btn-ghost">SETTINGS</button>
+            <button id="pause-quit" class="btn-ghost danger">QUIT TO MENU</button>
+        </div>
+    </div>
+
+    <!-- ============ RESULTS ============ -->
+    <div id="results-screen">
+        <div class="panel-card results-card">
+            <p class="results-label" id="results-label">A.E.G.I.S. // DEBRIEF</p>
+            <h2 id="results-title">CHAPTER COMPLETE</h2>
+            <div class="results-rating" id="results-rating">A</div>
+            <div class="results-lines" id="results-lines"></div>
+            <div class="results-total"><span>TOTAL</span><b id="results-total">0</b></div>
+            <p class="results-sync" id="results-sync"></p>
+            <p class="results-null" id="results-null"></p>
+            <div class="results-actions">
+                <button id="results-next" class="btn-solid">NEXT CHAPTER &gt;</button>
+                <button id="results-board" class="btn-ghost">LEADERBOARD</button>
+                <button id="results-menu" class="btn-ghost">MAIN MENU</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ ENDING ============ -->
+    <div id="ending-screen">
+        <div class="ending-inner">
+            <p class="results-label" id="ending-label"></p>
+            <h2 id="ending-title"></h2>
+            <div id="ending-text"></div>
+            <div class="ending-stats" id="ending-stats"></div>
+            <button id="ending-menu" class="btn-solid">RETURN TO MAIN MENU</button>
+        </div>
+    </div>
+
+    <!-- ============ NULL CHANNEL (talk to NULL) ============ -->
+    <div id="null-chat" class="modal">
+        <div class="panel-card chat-card">
+            <div class="null-header">&#9888; CHANNEL OPEN // NULL</div>
+            <div class="chat-log" id="chat-log" aria-live="polite"></div>
+            <div class="chat-input-row">
+                <span>&gt;</span>
+                <input id="chat-input" type="text" maxlength="120" autocomplete="off" placeholder="say something to NULL">
+                <button id="chat-send" class="btn-solid">SEND</button>
+            </div>
+            <button id="chat-close" class="btn-ghost">CLOSE CHANNEL</button>
+        </div>
+    </div>
+
+    <!-- NULL's layer: toasts, fake windows, takeovers. Sits above everything. -->
+    <div id="null-layer"></div>
+
+    <audio id="intro-music" preload="auto" loop>
+        <source src="leberch-dark-sci-fi-262600.mp3" type="audio/mpeg">
+    </audio>
+
+<!-- A.E.G.I.S. LOGIN SUCCESS PROMPT -->
+    <div id="login-success" class="auth-success">
+        <div class="success-icon">✓</div>
+        <div class="success-label">A.E.G.I.S. // SECURITY SYSTEM</div>
+        <h2>ACCESS GRANTED</h2>
+        <p>AUTHENTICATION SUCCESSFUL</p>
+        <div class="success-divider"></div>
+        <p class="success-message">Welcome back, Agent.</p>
+        <button id="success-continue">CONTINUE</button>
+    </div>
+
+
+    
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/state.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/boot.js"></script>
+    <script src="js/null-engine.js"></script>
+    <script src="js/dialogue.js"></script>
+    <script src="js/levels.js"></script>
+    <script src="js/levels2.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

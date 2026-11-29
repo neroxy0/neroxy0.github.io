@@ -1,0 +1,2106 @@
+
+/* =========================================
+   CYBER QUESTS — CONSOLIDATED UI THEME
+   Neon green • Sci-fi terminal • Responsive
+========================================= */
+
+/* ---------- Theme ---------- */
+
+:root {
+    --bg: #05070a;
+    --panel: #0b1016;
+    --green: #00ff88;
+    --green-soft: #65ffc2;
+    --text: #d7fbe8;
+    --muted: #718579;
+    --border: #1e3038;
+    --red: #ff4055;
+    --purple: #a64dff;
+    --gold: #ffd16c;
+
+    --cyber-green: var(--green);
+    --cyber-text: var(--text);
+    --cyber-dark: var(--bg);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+    background: var(--bg);
+}
+
+body {
+    position: relative;
+    isolation: isolate;
+    margin: 0;
+    min-height: 100vh;
+    height: 100vh;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at center, #0a1714 0%, #05070a 65%);
+    color: var(--text);
+    font-family: "Courier New", monospace;
+}
+
+/* ---------- Background effects ---------- */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse at center, rgba(0, 255, 136, .055), transparent 65%),
+        linear-gradient(rgba(0, 255, 136, .025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 136, .025) 1px, transparent 1px);
+    background-size: auto, 40px 40px, 40px 40px;
+    animation: ambientPulse 6s ease-in-out infinite alternate;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 9000;
+    pointer-events: none;
+    opacity: .12;
+    background: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 3px,
+        rgba(0, 0, 0, .55) 4px
+    );
+}
+
+/* ---------- Shared elements ---------- */
+
+h1 {
+    position: fixed;
+    top: 5px;
+    left: 10px;
+    z-index: 10;
+    margin: 0;
+    padding: 10px;
+    color: #50c988;
+    font-size: 16px;
+    letter-spacing: 3px;
+    text-shadow: 0 0 12px rgba(0, 255, 136, .3);
+}
+
+button,
+input {
+    font-family: inherit;
+    transition:
+        color .2s ease,
+        background-color .2s ease,
+        border-color .2s ease,
+        box-shadow .2s ease,
+        opacity .2s ease,
+        transform .2s ease;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--green-soft);
+    outline-offset: 3px;
+}
+
+input::selection {
+    color: #000;
+    background: var(--green);
+}
+
+/* =========================================
+   START SCREEN
+========================================= */
+
+#start-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at center, rgba(0, 255, 136, .09), transparent 55%),
+        #030506;
+    text-align: center;
+}
+
+#start-screen::before {
+    content: "A.E.G.I.S. // SECURE NETWORK";
+    position: absolute;
+    top: 24px;
+    left: 24px;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+#start-screen::after {
+    content: "CONNECTION STATUS: WAITING FOR INPUT";
+    position: absolute;
+    bottom: 24px;
+    color: #426656;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.start-text {
+    margin-bottom: 30px;
+    color: var(--green);
+    font-size: clamp(16px, 3vw, 24px);
+    letter-spacing: 4px;
+    text-shadow: 0 0 18px rgba(0, 255, 136, .45);
+}
+
+#start-button {
+    min-width: 245px;
+    padding: 15px 24px;
+    background: rgba(0, 255, 136, .025);
+    color: var(--green);
+    border: 1px solid var(--green);
+    font: inherit;
+    font-size: 12px;
+    letter-spacing: 2px;
+    animation: startPulse 2.5s ease-in-out infinite;
+}
+
+#start-button:hover {
+    background: var(--green);
+    color: #000;
+    box-shadow: 0 0 25px rgba(0, 255, 136, .3);
+}
+
+#start-button:active {
+    transform: scale(.97);
+}
+
+/* =========================================
+   MAIN MENU
+========================================= */
+
+
+/* =========================================
+   A.E.G.I.S. TERMINAL
+========================================= */
+
+.terminal {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    z-index: 1800;
+    transform: translate(-50%, -50%);
+    width: min(1000px, calc(100vw - 28px));
+    height: min(570px, calc(100vh - 30px));
+    padding: 0;
+    overflow: hidden;
+    background: #050907;
+    color: #c8f7df;
+    border: 1px solid #176d4a;
+    box-shadow:
+        0 0 12px rgba(0, 255, 136, .12),
+        0 0 35px rgba(0, 255, 136, .05),
+        inset 0 0 30px rgba(0, 255, 136, .03);
+    font-family: "Courier New", monospace;
+    animation: terminalBoot .8s ease-out both;
+}
+
+.terminal-title {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    min-height: 42px;
+    padding: 0 15px;
+    background: #0a1711;
+    border-bottom: 1px solid #185b3e;
+    color: var(--green);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-shadow: 0 0 7px rgba(0, 255, 136, .2);
+}
+
+.terminal-title::after {
+    content: "● ONLINE";
+    color: #50c988;
+    font-size: 10px;
+    letter-spacing: 1px;
+    white-space: nowrap;
+    animation: aegisPulse 2s ease-in-out infinite;
+}
+
+.terminal-title small {
+    color: #80ad94;
+    font-size: 10px;
+}
+
+.terminal-live {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 10px;
+}
+
+.terminal-live i,
+.cyber-module i,
+.footer-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 8px var(--green);
+}
+
+.terminal-live i {
+    animation: cyberBlink 1.5s infinite;
+}
+
+.cyber-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-height: 30px;
+    padding: 6px 12px;
+    background: #080e0b;
+    border-bottom: 1px solid #142c20;
+    color: #739b83;
+    font-size: 9px;
+}
+
+.cyber-toolbar b {
+    color: var(--green);
+    font-weight: normal;
+}
+
+.cyber-layout {
+    display: grid;
+    grid-template-columns: 155px minmax(0, 1fr) 165px;
+    gap: 0;
+    height: calc(100% - 99px);
+    min-height: 0;
+}
+
+.cyber-sidebar {
+    min-width: 0;
+    overflow: auto;
+    padding: 13px 10px;
+    background: #070d09;
+    border-right: 1px solid #153b29;
+    font-size: 10px;
+}
+
+.cyber-right {
+    border-right: none;
+    border-left: 1px solid #153b29;
+}
+
+.cyber-heading {
+    margin: 2px 0 13px;
+    padding-bottom: 7px;
+    border-bottom: 1px solid #1c4932;
+    color: var(--green);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+.cyber-stat {
+    margin-bottom: 20px;
+}
+
+.cyber-stat span {
+    display: block;
+    margin-bottom: 6px;
+    color: #769e85;
+    font-size: 9px;
+}
+
+.cyber-stat b {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--text);
+    font-size: 12px;
+    font-weight: normal;
+}
+
+.cyber-meter {
+    height: 4px;
+    overflow: hidden;
+    background: #14261b;
+}
+
+.cyber-meter i {
+    display: block;
+    height: 100%;
+    background: var(--green);
+    box-shadow: 0 0 7px var(--green);
+    transition: width .4s ease;
+}
+
+.cyber-module {
+    margin: 12px 0;
+    color: #9cb8a5;
+    font-size: 9px;
+    overflow-wrap: anywhere;
+}
+
+.cyber-module i {
+    width: 5px;
+    height: 5px;
+    margin-right: 5px;
+}
+
+.cyber-module.warning {
+    color: #ffbf47;
+}
+
+.cyber-module.warning i {
+    background: #ffbf47;
+    box-shadow: 0 0 7px #ffbf47;
+}
+
+.cyber-console {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    background:
+        radial-gradient(ellipse at top left, rgba(0, 255, 136, .03), transparent 70%),
+        #050907;
+}
+
+.cyber-console-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+    min-height: 29px;
+    padding: 8px 11px;
+    border-bottom: 1px solid #173624;
+    color: #6ca782;
+    font-size: 9px;
+}
+
+.cyber-console-head span:last-child {
+    color: var(--green);
+}
+
+.terminal-screen {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    height: auto;
+    overflow-y: auto;
+    padding: 16px 13px;
+    background: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 3px,
+        rgba(0, 0, 0, .07) 4px
+    );
+    color: #c8f7df;
+    font-size: 12px;
+    line-height: 1.8;
+    letter-spacing: .3px;
+    overflow-wrap: anywhere;
+    text-shadow: 0 0 5px rgba(0, 255, 136, .12);
+}
+
+.terminal::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 3px,
+        rgba(0, 0, 0, .14) 4px
+    );
+    opacity: .45;
+}
+
+#terminal-text > div {
+    margin-bottom: 7px;
+    overflow-wrap: anywhere;
+    animation: terminalLineIn .2s ease-out both;
+}
+
+#terminal-text > div::before {
+    content: "> ";
+    color: var(--green);
+}
+
+#terminal-text::after {
+    content: "▋";
+    color: var(--green);
+    animation: cursorBlink .8s steps(2, start) infinite;
+}
+
+.cyber-input-line {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 12px;
+    border-top: 1px solid #173624;
+    color: var(--green);
+    font-size: 10px;
+}
+
+.cyber-cursor {
+    animation: cyberBlink .8s steps(2, start) infinite;
+}
+
+/* Network visual */
+
+.cyber-network {
+    padding: 2px 0 16px;
+    text-align: center;
+}
+
+.cyber-network svg {
+    display: block;
+    width: 100%;
+    max-height: 135px;
+    overflow: visible;
+}
+
+.network-lines {
+    fill: none;
+    stroke: #167b4b;
+    stroke-width: 1;
+    stroke-dasharray: 4 4;
+    animation: networkFlow 8s linear infinite;
+}
+
+.network-nodes circle {
+    fill: var(--green);
+    filter: drop-shadow(0 0 4px var(--green));
+    animation: nodePulse 2s ease-in-out infinite alternate;
+}
+
+.network-nodes .node-main {
+    fill: #c7ffe0;
+}
+
+.network-caption {
+    margin-top: 7px;
+    color: #739b83;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.cyber-connection {
+    display: flex;
+    justify-content: space-between;
+    gap: 4px;
+    margin: 12px 0;
+    font-size: 9px;
+}
+
+.cyber-connection span {
+    color: #8ca997;
+}
+
+.cyber-connection b {
+    color: var(--green);
+    font-weight: normal;
+}
+
+.cyber-threat {
+    margin-top: 24px;
+    padding-top: 12px;
+    border-top: 1px solid #1c4932;
+}
+
+.cyber-threat span {
+    display: block;
+    color: #739b83;
+    font-size: 9px;
+}
+
+.cyber-threat b {
+    display: block;
+    margin: 7px 0;
+    color: var(--green);
+    font-size: 13px;
+    font-weight: normal;
+}
+
+.threat-segments {
+    display: flex;
+    gap: 4px;
+}
+
+.threat-segments i {
+    flex: 1;
+    height: 5px;
+    background: #16452d;
+}
+
+.threat-segments i:first-child,
+.threat-segments i:nth-child(2) {
+    background: var(--green);
+}
+
+.cyber-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-height: 27px;
+    padding: 6px 12px;
+    background: #080e0b;
+    border-top: 1px solid #185b3e;
+    color: #739b83;
+    font-size: 9px;
+}
+
+.cyber-footer > span:first-child {
+    color: var(--green);
+}
+
+.footer-dot {
+    width: 5px;
+    height: 5px;
+    margin-right: 5px;
+}
+
+/* =========================================
+   SKIP INTRO
+========================================= */
+
+#skip-intro {
+    display: none;
+    position: fixed;
+    right: 24px;
+    bottom: 20px;
+    z-index: 2000;
+    padding: 10px 16px;
+    background: #080d0d;
+    color: #91a99e;
+    border: 1px solid #34495e;
+    font: 11px "Courier New", monospace;
+    letter-spacing: 1px;
+}
+
+#skip-intro:hover {
+    color: var(--green);
+    border-color: var(--green);
+    box-shadow: 0 0 12px rgba(0, 255, 136, .15);
+}
+
+/* =========================================
+   LOGIN AND REGISTER
+========================================= */
+
+#login-page,
+#register-page {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+    z-index: 2200;
+    background: var(--panel);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    box-shadow: 0 0 30px rgba(0, 255, 136, .08);
+    font-family: "Courier New", monospace;
+}
+
+#login-page {
+    width: min(400px, calc(100vw - 32px));
+}
+
+#register-page {
+    width: min(450px, calc(100vw - 32px));
+    z-index: 2210;
+}
+
+.login-head,
+.register-head {
+    padding: 18px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+    color: var(--green);
+    letter-spacing: 2px;
+}
+
+.login-body,
+.register-body {
+    padding: 24px;
+}
+
+.login-user,
+.login-pass,
+.register-field {
+    margin-bottom: 18px;
+}
+
+.login-user input,
+.login-pass input,
+.register-field input {
+    display: block;
+    width: 100%;
+    margin-top: 8px;
+    padding: 12px;
+    background: #05070a;
+    color: var(--green);
+    border: 1px solid var(--border);
+    outline: none;
+    font: 13px "Courier New", monospace;
+}
+
+.login-user input:focus,
+.login-pass input:focus,
+.register-field input:focus {
+    border-color: var(--green);
+    box-shadow: 0 0 8px rgba(0, 255, 136, .15);
+}
+
+#login,
+#register,
+#create-account,
+#back-login {
+    margin: 8px 8px 0 0;
+    padding: 10px 16px;
+    background: transparent;
+    color: var(--green);
+    border: 1px solid var(--green);
+    font: 12px "Courier New", monospace;
+}
+
+#login:hover,
+#register:hover,
+#create-account:hover,
+#back-login:hover {
+    background: var(--green);
+    color: #000;
+    box-shadow: 0 0 12px rgba(0, 255, 136, .2);
+}
+
+#guest {
+    display: block;
+    margin-top: 16px;
+    padding: 10px 16px;
+    background: transparent;
+    color: #82938b;
+    border: 1px solid #34495e;
+    font: 12px "Courier New", monospace;
+}
+
+#guest:hover {
+    color: var(--green);
+    border-color: var(--green);
+}
+
+.login-system-open {
+    animation: loginSystemOpen .8s ease-out both;
+}
+
+/* =========================================
+   ERROR PANEL
+========================================= */
+
+#error-panel {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 3000;
+    width: min(360px, calc(100vw - 40px));
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+    background: #10090b;
+    border: 1px solid var(--red);
+    box-shadow: 0 0 25px rgba(255, 40, 65, .2);
+    color: #ffdce0;
+    font-family: "Courier New", monospace;
+}
+
+.error-header {
+    padding: 15px;
+    background: #321016;
+    border-bottom: 1px solid var(--red);
+    color: #ff6475;
+    letter-spacing: 2px;
+}
+
+.error-body {
+    padding: 20px;
+}
+
+.error-code {
+    margin-bottom: 15px;
+    color: #ff6475;
+    font-size: 13px;
+}
+
+#error-message {
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+#error-dismiss {
+    margin-top: 15px;
+    padding: 10px 15px;
+    background: transparent;
+    border: 1px solid var(--red);
+    color: #ff6475;
+    font: 12px "Courier New", monospace;
+}
+
+#error-dismiss:hover {
+    background: var(--red);
+    color: #10090b;
+}
+
+/* =========================================
+   NULL INTERFERENCE
+========================================= */
+
+body.glitch {
+    animation: screenInterference .18s steps(2, end) 4;
+}
+
+#null-panel {
+    display: none;
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 10000;
+    width: min(340px, calc(100vw - 32px));
+    max-height: calc(100vh - 48px);
+    overflow-y: auto;
+    padding: 18px;
+    background: #08060d;
+    color: var(--text);
+    border: 1px solid var(--purple);
+    box-shadow: 0 0 20px rgba(166, 77, 255, .2);
+    font-family: "Courier New", monospace;
+}
+
+.null-header {
+    margin-bottom: 12px;
+    color: var(--purple);
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.null-name {
+    margin-bottom: 8px;
+    color: #fff;
+    font-weight: bold;
+    letter-spacing: 4px;
+}
+
+#null-message {
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+body.glitch #null-panel {
+    animation: nullPanelGlitch .12s steps(2, end) 5;
+}
+
+/* =========================================
+   CLASSIFIED ARCHIVE
+========================================= */
+
+#classified-panel {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10001;
+    width: min(500px, calc(100vw - 32px));
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+    padding: 24px;
+    background: #070b0a;
+    color: var(--text);
+    border: 1px solid var(--green);
+    box-shadow: 0 0 30px rgba(0, 255, 136, .2);
+    font-family: "Courier New", monospace;
+    animation: classifiedOpen .35s ease-out both;
+}
+
+.classified-header {
+    color: var(--green);
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+#classified-panel h3 {
+    letter-spacing: 3px;
+}
+
+#classified-panel p {
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+#classified-status {
+    color: var(--purple);
+}
+
+#classified-close,
+#open-classified {
+    padding: 10px 16px;
+    background: transparent;
+    color: var(--green);
+    border: 1px solid var(--green);
+    font: 12px "Courier New", monospace;
+}
+
+#classified-close {
+    margin-top: 12px;
+}
+
+#classified-close:hover,
+#open-classified:hover {
+    background: var(--green);
+    color: #000;
+}
+
+#open-classified {
+    display: none;
+    position: relative;
+    z-index: 10002;
+}
+
+/* =========================================
+   SYSTEM ACTIVATION HANDOFF
+========================================= */
+
+.system-handoff {
+    position: fixed;
+    inset: 0;
+    z-index: 20000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    padding: 24px;
+    background: #030605;
+    color: var(--green);
+    font-family: "Courier New", monospace;
+    text-align: center;
+    animation: handoffAppear .5s ease-out both;
+}
+
+.system-handoff .handoff-logo {
+    font-size: clamp(22px, 5vw, 38px);
+    font-weight: bold;
+    letter-spacing: 5px;
+    text-shadow: 0 0 18px rgba(0, 255, 136, .4);
+}
+
+.system-handoff .handoff-subtitle {
+    color: #82b99a;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.system-handoff .handoff-status {
+    min-height: 18px;
+    color: #c8f7df;
+    font-size: 12px;
+}
+
+.system-handoff .handoff-track {
+    width: min(360px, 85vw);
+    height: 4px;
+    overflow: hidden;
+    background: #153021;
+    border: 1px solid #1d5738;
+}
+
+.system-handoff .handoff-progress {
+    width: 0%;
+    height: 100%;
+    background: var(--green);
+    box-shadow: 0 0 14px var(--green);
+    transition: width .25s linear;
+}
+
+.system-handoff .handoff-percent {
+    color: #7ca88d;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.system-handoff .handoff-footer {
+    color: #426d53;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.system-handoff.fade-out {
+    animation: handoffDisappear .45s ease-in forwards;
+}
+
+/* =========================================
+   ANIMATIONS — SINGLE DEFINITIONS
+========================================= */
+
+@keyframes startPulse {
+    50% {
+        box-shadow: 0 0 18px rgba(0, 255, 136, .13);
+    }
+}
+
+@keyframes ambientPulse {
+    from { opacity: .35; }
+    to { opacity: 1; }
+}
+
+@keyframes terminalBoot {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -47%) scale(.98);
+        filter: brightness(2);
+    }
+    60% {
+        opacity: 1;
+        filter: brightness(1.4);
+    }
+    100% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+        filter: brightness(1);
+    }
+}
+
+@keyframes aegisPulse {
+    0%, 100% {
+        opacity: 1;
+        text-shadow: 0 0 5px var(--green);
+    }
+    50% {
+        opacity: .55;
+        text-shadow: 0 0 12px var(--green);
+    }
+}
+
+@keyframes terminalLineIn {
+    from {
+        opacity: 0;
+        transform: translateX(-5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes cursorBlink {
+    to { visibility: hidden; }
+}
+
+@keyframes cyberBlink {
+    50% { opacity: .35; }
+}
+
+@keyframes nodePulse {
+    to { opacity: .45; }
+}
+
+@keyframes networkFlow {
+    to { stroke-dashoffset: -40; }
+}
+
+@keyframes classifiedOpen {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -46%) scale(.94);
+        filter: brightness(1.8);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+        filter: brightness(1);
+    }
+}
+
+@keyframes nullPanelGlitch {
+    0%, 100% {
+        transform: translate(0);
+        filter: none;
+    }
+    25% {
+        transform: translate(3px, -1px);
+        filter: hue-rotate(50deg);
+    }
+    50% {
+        transform: translate(-3px, 1px);
+        filter: hue-rotate(-50deg);
+    }
+    75% {
+        transform: translate(1px, 2px);
+    }
+}
+
+@keyframes screenInterference {
+    0%, 100% {
+        transform: translate(0);
+        filter: none;
+    }
+    25% {
+        transform: translate(2px, 0);
+        filter: hue-rotate(35deg) brightness(1.2);
+    }
+    50% {
+        transform: translate(-2px, 1px);
+        filter: hue-rotate(-35deg);
+    }
+    75% {
+        transform: translate(0, -1px);
+        filter: brightness(.8);
+    }
+}
+
+@keyframes handoffAppear {
+    from {
+        opacity: 0;
+        filter: brightness(2);
+    }
+    to {
+        opacity: 1;
+        filter: brightness(1);
+    }
+}
+
+@keyframes handoffDisappear {
+    to {
+        opacity: 0;
+        filter: brightness(1.8);
+    }
+}
+
+@keyframes loginSystemOpen {
+    from {
+        opacity: 0;
+        filter: brightness(1.7);
+    }
+    to {
+        opacity: 1;
+        filter: brightness(1);
+    }
+}
+
+/* =========================================
+   RESPONSIVE LAYOUT
+========================================= */
+
+@media (max-width: 700px) {
+    .terminal {
+        width: calc(100vw - 24px);
+        height: min(650px, calc(100vh - 20px));
+    }
+
+    .cyber-layout {
+        grid-template-columns: 105px minmax(0, 1fr);
+        height: calc(100% - 99px);
+    }
+
+    .cyber-right {
+        display: none;
+    }
+
+    .cyber-sidebar {
+        padding: 12px 7px;
+    }
+
+    .terminal-screen {
+        padding: 12px 9px;
+        font-size: 11px;
+    }
+
+    .cyber-toolbar,
+    .cyber-footer {
+        font-size: 8px;
+    }
+
+    .terminal-title {
+        padding: 12px;
+        font-size: 10px;
+    }
+
+    #skip-intro {
+        right: 12px;
+        bottom: 12px;
+    }
+
+    .login-body,
+    .register-body {
+        padding: 18px;
+    }
+
+    #null-panel {
+        right: 12px;
+        bottom: 12px;
+        width: calc(100vw - 24px);
+    }
+}
+
+@media (max-width: 520px) {
+    #start-screen::before {
+        top: 16px;
+        left: 12px;
+        font-size: 9px;
+    }
+
+    #start-screen::after {
+        bottom: 16px;
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .terminal-title {
+        gap: 6px;
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+    .terminal-title::after {
+        font-size: 9px;
+    }
+
+    .terminal-screen {
+        font-size: 11px;
+    }
+
+    .menu-subtitle {
+        margin-bottom: 26px;
+        line-height: 1.7;
+    }
+}
+
+@media (max-width: 380px) {
+    .cyber-layout {
+        grid-template-columns: 85px minmax(0, 1fr);
+    }
+
+    .terminal-title {
+        padding: 0 8px;
+        font-size: 10px;
+    }
+
+    .terminal-title small {
+        display: none;
+    }
+
+    .cyber-module {
+        font-size: 8px;
+    }
+
+    .cyber-sidebar {
+        padding-right: 5px;
+        padding-left: 5px;
+    }
+}
+
+@media (max-height: 500px) {
+    #main-menu,
+    #settings-page {
+        justify-content: flex-start;
+    }
+
+    #main-menu {
+        padding-top: 24px;
+        padding-bottom: 24px;
+    }
+
+    .menu-subtitle {
+        margin-bottom: 18px;
+    }
+
+    .menu-buttons {
+        gap: 8px;
+    }
+
+    .menu-buttons button {
+        padding: 10px;
+    }
+
+    #settings-page {
+        padding-top: 18px;
+        padding-bottom: 18px;
+    }
+
+    .settings-title {
+        margin-bottom: 12px;
+    }
+
+    .setting {
+        padding: 10px 5px;
+    }
+
+    #settings-back {
+        margin-top: 14px;
+    }
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+
+/* =========================================
+   CYBER QUESTS — RESTORED UI ANIMATIONS
+   ========================================= */
+
+/* 1. General button hover and press effects */
+button {
+    transition:
+        color 0.25s ease,
+        background-color 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.3s ease,
+        transform 0.25s ease,
+        filter 0.25s ease;
+}
+
+button:hover {
+    color: #ffffff;
+    background-color: rgba(0, 255, 136, 0.12);
+    border-color: #00ff88;
+    box-shadow:
+        0 0 8px rgba(0, 255, 136, 0.35),
+        0 0 18px rgba(0, 255, 136, 0.15);
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: translateY(0) scale(0.97);
+    box-shadow: 0 0 6px rgba(0, 255, 136, 0.3);
+}
+
+/* 2. Smooth main menu entrance */
+@keyframes menuAppear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+        filter: brightness(0.6);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: brightness(1);
+    }
+}
+
+#main-menu.menu-opening {
+    animation: menuAppear 0.45s ease-out both;
+}
+
+/* 3. Smooth settings entrance */
+@keyframes settingsAppear {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -47%);
+        filter: brightness(0.7);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+        filter: brightness(1);
+    }
+}
+
+#settings-page.settings-opening {
+    animation: settingsAppear 0.35s ease-out both;
+}
+
+/* 4. Smooth popup entrance */
+@keyframes popupAppear {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -47%) scale(0.94);
+        filter: brightness(0.7);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+        filter: brightness(1);
+    }
+}
+
+#error-panel.popup-opening,
+#null-panel.popup-opening,
+#classified-panel.popup-opening {
+    animation: popupAppear 0.35s ease-out both;
+}
+
+/* 5. Gentle hover glow for interactive menu items */
+.menu-buttons button,
+#settings-back,
+#skip-intro,
+#start-button {
+    transition:
+        color 0.25s ease,
+        background-color 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.3s ease,
+        transform 0.25s ease,
+        filter 0.25s ease;
+}
+
+.menu-buttons button:hover,
+#settings-back:hover,
+#skip-intro:hover {
+    filter: brightness(1.2);
+}
+
+/* 6. Settings controls */
+.setting-toggle,
+#volume-slider,
+#typing-toggle,
+#music-toggle {
+    transition:
+        background-color 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        filter 0.25s ease;
+}
+
+.setting-toggle:hover,
+#typing-toggle:hover,
+#music-toggle:hover {
+    filter: brightness(1.15);
+    box-shadow: 0 0 10px rgba(0, 255, 136, 0.18);
+}
+
+/* 7. Respect reduced-motion accessibility settings */
+@media (prefers-reduced-motion: reduce) {
+    button,
+    .setting-toggle,
+    #volume-slider,
+    #typing-toggle,
+    #music-toggle {
+        transition-duration: 0.01ms;
+    }
+}
+
+
+
+/* =========================
+   BACKSTORY CINEMATIC
+   ========================= */
+
+#cinematic-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+
+    background: #000;
+}
+
+#backstory-video {
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    background: #000;
+}
+
+#skip-cinematic {
+    position: absolute;
+    right: 30px;
+    bottom: 25px;
+    z-index: 2;
+
+    padding: 12px 20px;
+
+    color: #50c988;
+    background: rgba(0, 0, 0, 0.8);
+
+    border: 1px solid #50c988;
+    font-family: monospace;
+    letter-spacing: 2px;
+
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+#skip-cinematic:hover {
+    color: #000;
+    background: #50c988;
+}
+
+@media (max-width: 600px) {
+    #skip-cinematic {
+        right: 15px;
+        bottom: 15px;
+        padding: 10px 14px;
+        font-size: 12px;
+    }
+}
+
+/* A.E.G.I.S SYSTEM TRANSITION */
+
+#system-transition {
+    position: fixed;
+    inset: 0;
+    z-index: 9998;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: #000;
+    color: #d7fbe8;
+    font-family: monospace;
+    text-align: center;
+}
+
+.transition-content {
+    width: min(80%, 500px);
+}
+
+#transition-status {
+    color: #50c988;
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 24px;
+}
+
+#transition-title {
+    position: static;
+    padding: 0;
+    margin: 0 0 14px;
+    color: #50c988;
+    font-size: clamp(24px, 5vw, 38px);
+    letter-spacing: 4px;
+    text-shadow: 0 0 15px #00ff8866;
+}
+
+#transition-message {
+    min-height: 20px;
+    color: #d7fbe8;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+.transition-bar {
+    width: 100%;
+    height: 3px;
+    margin-top: 28px;
+    background: #183126;
+    overflow: hidden;
+}
+
+#transition-progress {
+    width: 0%;
+    height: 100%;
+    background: #50c988;
+    box-shadow: 0 0 12px #00ff88;
+}
+
+.transition-footer {
+    margin-top: 22px;
+    color: #527b65;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+/* Subtle menu glitch */
+
+@keyframes aegis-glitch {
+    0%, 92%, 100% {
+        transform: translateX(0);
+        filter: none;
+    }
+    94% {
+        transform: translateX(-3px);
+        filter: brightness(1.4);
+    }
+    96% {
+        transform: translateX(3px);
+        filter: brightness(0.8);
+    }
+    98% {
+        transform: translateX(-1px);
+    }
+}
+
+#main-menu.menu-entering {
+    animation: aegis-glitch 0.7s ease-out;
+}
+
+
+/* CYBER QUESTS CINEMATIC FADE OUT */
+
+#cinematic-screen {
+    opacity: 1;
+    transition: opacity 1.5s ease;
+}
+
+#cinematic-screen.cinematic-fading {
+    opacity: 0;
+    pointer-events: none;
+}
+
+
+/* =========================================
+   CYBER QUESTS — A.E.G.I.S. AUTHENTICATION UI
+========================================= */
+
+/* Authentication windows */
+#login-page,
+#register-page {
+    background:
+        radial-gradient(
+            ellipse at top,
+            rgba(0, 255, 136, 0.07),
+            transparent 70%
+        ),
+        #080d0b;
+
+    border: 1px solid #1e503c;
+    border-radius: 2px;
+
+    box-shadow:
+        0 0 12px rgba(0, 255, 136, 0.08),
+        0 0 35px rgba(0, 255, 136, 0.06),
+        inset 0 0 25px rgba(0, 255, 136, 0.015);
+
+    animation: authTerminalBoot 0.35s ease-out both;
+}
+
+/* Login window */
+#login-page {
+    width: min(420px, calc(100vw - 32px));
+}
+
+/* Registration window */
+#register-page {
+    width: min(460px, calc(100vw - 32px));
+}
+
+/* Terminal headers */
+.login-head,
+.register-head {
+    position: relative;
+    padding: 22px 16px;
+
+    background: #0a1711;
+    border-bottom: 1px solid #185b3e;
+
+    color: #00ff88;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    line-height: 1.7;
+
+    text-shadow: 0 0 10px rgba(0, 255, 136, 0.25);
+}
+
+/* Small system identification */
+.login-head::before,
+.register-head::before {
+    content: "A.E.G.I.S. // SECURE ACCESS";
+    display: block;
+    margin-bottom: 8px;
+
+    color: #718579;
+    font-size: 9px;
+    font-weight: normal;
+    letter-spacing: 2px;
+}
+
+/* Form content */
+.login-body,
+.register-body {
+    padding: 26px;
+    color: #b9d7c5;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+/* Input field spacing */
+.login-user,
+.login-pass,
+.login-email,
+.register-field {
+    margin-bottom: 22px;
+}
+
+/* Input labels */
+.login-user,
+.login-pass,
+.login-email,
+.register-field {
+    line-height: 1.7;
+}
+
+/* Input fields */
+.login-user input,
+.login-pass input,
+.login-email input,
+.register-field input {
+    display: block;
+    width: 100%;
+    min-height: 43px;
+    margin-top: 8px;
+    padding: 12px 14px;
+
+    box-sizing: border-box;
+    border: 1px solid #294238;
+    border-radius: 0;
+
+    background: #030605;
+    color: #00ff88;
+
+    font: 13px "Courier New", monospace;
+    letter-spacing: 1px;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+}
+
+/* Placeholder text */
+.login-user input::placeholder,
+.login-pass input::placeholder,
+.login-email input::placeholder,
+.register-field input::placeholder {
+    color: #52665b;
+}
+
+/* Focused input */
+.login-user input:focus,
+.login-pass input:focus,
+.login-email input:focus,
+.register-field input:focus {
+    outline: none;
+    border-color: #00ff88;
+    background: #07110c;
+    box-shadow:
+        0 0 0 1px rgba(0, 255, 136, 0.08),
+        0 0 14px rgba(0, 255, 136, 0.10);
+}
+
+/* Login and registration buttons */
+#login,
+#register,
+#create-account,
+#back-login {
+    min-height: 42px;
+    margin: 6px 6px 0 0;
+    padding: 11px 16px;
+
+    background: rgba(0, 255, 136, 0.025);
+    color: #00ff88;
+    border: 1px solid #1e704b;
+    border-radius: 0;
+
+    font: 11px "Courier New", monospace;
+    letter-spacing: 1.5px;
+}
+
+/* Hover effects */
+#login:hover,
+#register:hover,
+#create-account:hover,
+#back-login:hover {
+    background: #00ff88;
+    color: #030605;
+    border-color: #00ff88;
+    box-shadow: 0 0 18px rgba(0, 255, 136, 0.2);
+}
+
+/* Guest access button */
+#guest {
+    display: block;
+    width: 100%;
+    min-height: 42px;
+    margin-top: 22px;
+    padding: 12px;
+
+    background: transparent;
+    color: #82938b;
+    border: 1px dashed #34495e;
+    border-radius: 0;
+
+    font: 10px "Courier New", monospace;
+    letter-spacing: 1px;
+    line-height: 1.6;
+}
+
+#guest:hover {
+    color: #00ff88;
+    border-color: #00ff88;
+    border-style: solid;
+    background: rgba(0, 255, 136, 0.04);
+}
+
+/* Authentication entrance */
+@keyframes authTerminalBoot {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -47%);
+        filter: brightness(1.7);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+        filter: brightness(1);
+    }
+}
+
+/* Mobile layout */
+@media (max-width: 520px) {
+    .login-body,
+    .register-body {
+        padding: 20px;
+    }
+
+    .login-head,
+    .register-head {
+        padding: 17px 12px;
+        font-size: 11px;
+    }
+
+    #login,
+    #register,
+    #create-account,
+    #back-login {
+        margin-right: 3px;
+        padding: 10px 12px;
+        font-size: 10px;
+    }
+}
+
+
+/* Fix Chrome autofill colors in CYBER QUESTS */
+.login-user input:-webkit-autofill,
+.login-pass input:-webkit-autofill,
+.login-email input:-webkit-autofill,
+.register-field input:-webkit-autofill,
+.login-user input:-webkit-autofill:hover,
+.login-pass input:-webkit-autofill:hover,
+.login-email input:-webkit-autofill:hover,
+.register-field input:-webkit-autofill:hover,
+.login-user input:-webkit-autofill:focus,
+.login-pass input:-webkit-autofill:focus,
+.login-email input:-webkit-autofill:focus,
+.register-field input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #00ff88 !important;
+    caret-color: #00ff88;
+    -webkit-box-shadow: 0 0 0 1000px #030605 inset !important;
+    box-shadow: 0 0 0 1000px #030605 inset !important;
+    border: 1px solid #294238;
+    transition: background-color 99999s ease-out;
+}
+
+
+/* A.E.G.I.S. LOGIN SUCCESS PROMPT */
+.auth-success {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(390px, calc(100vw - 36px));
+    box-sizing: border-box;
+    padding: 30px 24px;
+    z-index: 9999;
+    text-align: center;
+    background: #080d0b;
+    border: 1px solid #00ff88;
+    box-shadow: 0 0 35px rgba(0, 255, 136, 0.15);
+    color: #d7fbe8;
+    font-family: "Courier New", monospace;
+}
+
+.auth-success.show {
+    display: block;
+    animation: successBoot 0.3s ease-out;
+}
+
+.success-icon {
+    color: #00ff88;
+    font-size: 36px;
+    margin-bottom: 12px;
+    text-shadow: 0 0 15px rgba(0, 255, 136, 0.5);
+}
+
+.success-label {
+    color: #718579;
+    font-size: 9px;
+    letter-spacing: 2px;
+    margin-bottom: 14px;
+}
+
+.auth-success h2 {
+    color: #00ff88;
+    font-size: 21px;
+    letter-spacing: 3px;
+    margin: 10px 0;
+    text-shadow: 0 0 12px rgba(0, 255, 136, 0.2);
+}
+
+.auth-success p {
+    font-size: 11px;
+    letter-spacing: 1px;
+    line-height: 1.7;
+}
+
+.success-divider {
+    height: 1px;
+    background: #1e503c;
+    margin: 20px 0;
+}
+
+.auth-success .success-message {
+    color: #9bb9a7;
+}
+
+#success-continue {
+    width: 100%;
+    margin-top: 16px;
+    padding: 13px;
+    background: rgba(0, 255, 136, 0.04);
+    color: #00ff88;
+    border: 1px solid #1e704b;
+    font: 11px "Courier New", monospace;
+    letter-spacing: 2px;
+    cursor: pointer;
+}
+
+#success-continue:hover {
+    background: #00ff88;
+    color: #030605;
+    box-shadow: 0 0 18px rgba(0, 255, 136, 0.2);
+}
+
+@keyframes successBoot {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -46%);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+    }
+}
+
+
+/* ---------- Added: noscript fallback ---------- */
+noscript {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg);
+    color: var(--green);
+    font-family: "Courier New", monospace;
+}
+
+
+/* =========================================
+   OPENING CREDITS SCENE (text: js/config.js)
+========================================= */
+
+#credits-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 9998;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #000;
+    color: #d8ffe9;
+    text-align: center;
+    cursor: pointer;
+    opacity: 1;
+    transition: opacity 1.5s ease;
+}
+
+#credits-screen.cinematic-fading { opacity: 0; pointer-events: none; }
+
+#credits-slide { min-height: 170px; padding: 0 24px; }
+
+#credits-slide .cr-slide {
+    opacity: 0;
+    animation: creditSlide var(--cr-ms, 3200ms) ease-in-out forwards;
+}
+
+#credits-slide .cr-heading {
+    margin-bottom: 18px;
+    color: #50c988;
+    font-family: monospace;
+    font-size: 15px;
+    letter-spacing: 7px;
+}
+
+#credits-slide .cr-line {
+    margin: 6px 0;
+    font-family: monospace;
+    font-size: clamp(20px, 4vw, 32px);
+    letter-spacing: 3px;
+    text-shadow: 0 0 14px rgba(80, 201, 136, 0.55);
+}
+
+#credits-slide .cr-big .cr-line {
+    font-size: clamp(34px, 8vw, 76px);
+    letter-spacing: 10px;
+    color: #50c988;
+}
+
+#credits-footer {
+    position: absolute;
+    bottom: 26px;
+    left: 0;
+    right: 0;
+    color: #3d7a5c;
+    font-family: monospace;
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+#skip-credits {
+    position: absolute;
+    right: 30px;
+    bottom: 25px;
+    padding: 12px 20px;
+    color: #50c988;
+    background: rgba(0, 0, 0, 0.8);
+    border: 1px solid #50c988;
+    font-family: monospace;
+    letter-spacing: 2px;
+    cursor: pointer;
+}
+
+#skip-credits:hover { color: #000; background: #50c988; }
+
+#credits-footer:not(:empty) + #skip-credits { bottom: 56px; }
+
+@keyframes creditSlide {
+    0%   { opacity: 0; transform: translateY(10px); filter: blur(4px); }
+    18%  { opacity: 1; transform: none; filter: none; }
+    82%  { opacity: 1; transform: none; filter: none; }
+    100% { opacity: 0; transform: translateY(-8px); filter: blur(3px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #credits-slide .cr-slide { animation-name: none; opacity: 1; }
+}
+
+
+/* =====================================================================
+   POLISH: CRT overlay, screen sweep, animated title screen
+   ===================================================================== */
+#crt-overlay {
+    position: fixed; inset: 0; z-index: 99990; pointer-events: none; display: none;
+    background:
+        repeating-linear-gradient(to bottom, rgba(0,0,0,.0) 0, rgba(0,0,0,.0) 2px, rgba(0,0,0,.16) 3px, rgba(0,0,0,.0) 4px),
+        radial-gradient(ellipse at center, rgba(0,0,0,0) 58%, rgba(0,0,0,.42) 100%);
+    mix-blend-mode: multiply;
+}
+body.crt-on #crt-overlay { display: block; animation: crtFlicker 5s steps(1) infinite; }
+body.reduced-fx #crt-overlay { animation: none; }
+@keyframes crtFlicker { 0%,100% { opacity: 1; } 47% { opacity: .93; } 48% { opacity: 1; } 83% { opacity: .96; } 84% { opacity: 1; } }
+
+#screen-sweep {
+    position: fixed; left: 0; right: 0; top: 0; height: 90px; z-index: 99980; pointer-events: none; opacity: 0;
+    background: linear-gradient(to bottom, rgba(0,255,136,0), rgba(0,255,136,.13) 70%, rgba(120,255,200,.35) 96%, rgba(0,255,136,0));
+}
+
+#start-screen > * { position: relative; z-index: 1; }
+#start-canvas { position: absolute !important; inset: 0; width: 100%; height: 100%; z-index: 0 !important; opacity: .9; }
+.start-grid {
+    position: absolute !important; left: -50%; right: -50%; bottom: 0; height: 52%; z-index: 0 !important; pointer-events: none;
+    background:
+        linear-gradient(to right, rgba(0,255,136,.4) 1px, transparent 1px) 0 0 / 60px 60px,
+        linear-gradient(to bottom, rgba(0,255,136,.4) 1px, transparent 1px) 0 0 / 60px 60px;
+    transform: perspective(380px) rotateX(62deg); transform-origin: 50% 100%;
+    -webkit-mask-image: linear-gradient(to top, #000 10%, transparent 92%); mask-image: linear-gradient(to top, #000 10%, transparent 92%);
+    animation: gridScroll 2.4s linear infinite;
+}
+@keyframes gridScroll { to { background-position: 0 60px, 0 60px; } }
+
+#start-title {
+    position: relative; margin: 0 0 34px; color: #d7fbe8; font-weight: 700;
+    font-size: clamp(34px, 9vw, 84px); letter-spacing: clamp(4px, 1.4vw, 14px); text-indent: clamp(4px, 1.4vw, 14px);
+    text-shadow: 0 0 22px rgba(0,255,136,.55), 0 0 60px rgba(0,255,136,.25);
+    animation: titleBreath 4s ease-in-out infinite;
+}
+#start-title::before, #start-title::after {
+    content: attr(data-text); position: absolute; inset: 0; text-indent: inherit; overflow: hidden; pointer-events: none;
+}
+#start-title::before { color: #ff2d6f; mix-blend-mode: screen; animation: titleGlitchA 5.5s steps(1) infinite; }
+#start-title::after  { color: #38e8ff; mix-blend-mode: screen; animation: titleGlitchB 5.5s steps(1) infinite; }
+@keyframes titleBreath { 0%,100% { text-shadow: 0 0 18px rgba(0,255,136,.45), 0 0 50px rgba(0,255,136,.2); } 50% { text-shadow: 0 0 30px rgba(0,255,136,.8), 0 0 80px rgba(0,255,136,.35); } }
+@keyframes titleGlitchA {
+    0%,89%,100% { transform: translate(0,0); clip-path: inset(0 0 100% 0); }
+    90% { transform: translate(-6px,0); clip-path: inset(10% 0 62% 0); }
+    92% { transform: translate(5px,0);  clip-path: inset(55% 0 18% 0); }
+    94% { transform: translate(-3px,0); clip-path: inset(30% 0 40% 0); }
+    96% { transform: translate(0,0);    clip-path: inset(0 0 100% 0); }
+}
+@keyframes titleGlitchB {
+    0%,90%,100% { transform: translate(0,0); clip-path: inset(0 0 100% 0); }
+    91% { transform: translate(6px,0);  clip-path: inset(60% 0 10% 0); }
+    93% { transform: translate(-5px,0); clip-path: inset(15% 0 58% 0); }
+    95% { transform: translate(0,0);    clip-path: inset(0 0 100% 0); }
+}
+#start-bootlog {
+    position: absolute !important; left: 24px; bottom: 54px; text-align: left; color: #3f6b57;
+    font-size: 10px; line-height: 1.7; letter-spacing: 1.5px; max-width: 46vw; pointer-events: none; z-index: 1 !important;
+}
+#start-bootlog div { opacity: 0; animation: bootLine .35s forwards; }
+#start-bootlog b { color: var(--green); font-weight: 400; }
+@keyframes bootLine { to { opacity: 1; } }
+@media (max-width: 700px) { #start-bootlog { display: none; } #start-title { margin-bottom: 26px; } }
+body.reduced-fx #start-title::before, body.reduced-fx #start-title::after { display: none; }
+body.reduced-fx .start-grid { animation: none; }
+@media (prefers-reduced-motion: reduce) { .start-grid, #start-title { animation: none; } #start-title::before, #start-title::after { display: none; } }
